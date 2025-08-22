@@ -1,5 +1,9 @@
 import axios from "axios";
 
+export const getAuthToken = () => {
+  return localStorage.getItem("token");
+};
+
 export const $api = axios.create({
   baseURL: "http://localhost:4000",
   headers: {
@@ -8,7 +12,7 @@ export const $api = axios.create({
 });
 
 $api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+  const token = getAuthToken();
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
