@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 services:
   postgres:
     image: postgres:15
@@ -9,26 +9,16 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - '5438:5438'
-
-  mongo:
-    image: mongo:6
-    volumes:
-      - mongodata:/data/db
-    expose:
-      - 27018    
-    ports:
-      - '27018:27018'
-    command: mongod --port 27018 --bind_ip_all  
+      - "5438:5438"
 
   backend:
     build: ./backend
     env_file: ./backend/.env
     depends_on:
       - postgres
-      - mongo
+
     ports:
-      - '4000:4000'
+      - "4000:4000"
 
   worker:
     build: ./backend
@@ -36,7 +26,6 @@ services:
     command: node dist/worker.js
     depends_on:
       - postgres
-      - mongo
 
   # frontend:
   #   build: ./frontend
@@ -49,4 +38,3 @@ services:
 
 volumes:
   pgdata:
-  mongodata:

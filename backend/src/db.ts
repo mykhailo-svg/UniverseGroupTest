@@ -1,6 +1,6 @@
 import { DataSource } from "typeorm";
-import { User } from "./entities/User";
-import { Project } from "./entities/Project";
+import { User } from "./entities/User.entity.";
+import { Project } from "./entities/Project.entity";
 
 export const AppDataSource = new DataSource({
   type: "postgres",

@@ -1,6 +1,6 @@
 import express from "express";
-import authRoutes from "./auth";
-import projectRoutes from "./projects";
+import authRoutes from "./auth.route";
+import projectRoutes from "./projects.route";
 
 const routes: { endpoint: string; router: express.Router }[] = [
   { endpoint: "/auth", router: authRoutes },
