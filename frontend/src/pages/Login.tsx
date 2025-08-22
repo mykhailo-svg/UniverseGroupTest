@@ -1,5 +1,13 @@
 import { useState } from "react";
 import { $api } from "../config/api";
+import {
+  Container,
+  Paper,
+  Typography,
+  Box,
+  TextField,
+  Button,
+} from "@mui/material";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -16,22 +24,35 @@ export default function Login() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
-      <h3>Login</h3>
-      <input
-        placeholder="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />{" "}
-      <br />
-      <input
-        placeholder="password"
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />{" "}
-      <br />
-      <button onClick={login}>Login</button>
-    </div>
+    <Container maxWidth="xs">
+      <Paper elevation={3} sx={{ p: 4, mt: 8, borderRadius: 3 }}>
+        <Typography variant="h5" align="center" gutterBottom>
+          Login
+        </Typography>
+
+        <Box display="flex" flexDirection="column" gap={2}>
+          <TextField
+            label="Email"
+            variant="outlined"
+            fullWidth
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <TextField
+            label="Password"
+            type="password"
+            variant="outlined"
+            fullWidth
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <Button variant="contained" color="primary" fullWidth onClick={login}>
+            Login
+          </Button>
+        </Box>
+      </Paper>
+    </Container>
   );
 }

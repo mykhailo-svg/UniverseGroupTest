@@ -1,5 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { $api } from "../config/api";
+import {
+  Container,
+  Typography,
+  Stack,
+  TextField,
+  Button,
+  TableContainer,
+  Paper,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+} from "@mui/material";
 
 type Project = {
   id: string;
@@ -65,54 +79,83 @@ export default function Projects() {
   }
 
   return (
-    <div style={{ padding: 20 }}>
-      <h3>Projects</h3>
-      <div>
-        <input
-          placeholder="owner/repo"
+    <Container sx={{ mt: 4 }}>
+      <Typography variant="h5" gutterBottom>
+        Projects
+      </Typography>
+
+      {/* Input + buttons */}
+      <Stack direction="row" spacing={2} mb={2}>
+        <TextField
+          label="owner/repo"
+          variant="outlined"
+          size="small"
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
-        <button onClick={add}>Add</button>
-        <button onClick={fetchList}>Refresh</button>
-      </div>
-      <table border={1} cellPadding={6} style={{ marginTop: 10 }}>
-        <thead>
-          <tr>
-            <th>Owner</th>
-            <th>Name</th>
-            <th>URL</th>
-            <th>stars</th>
-            <th>forks</th>
-            <th>issues</th>
-            <th>created_unix</th>
-            <th>status</th>
-            <th>actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {list.map((p) => (
-            <tr key={p.id}>
-              <td>{p.owner}</td>
-              <td>{p.name}</td>
-              <td>
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  open
-                </a>
-              </td>
-              <td>{p.stars}</td>
-              <td>{p.forks}</td>
-              <td>{p.issues}</td>
-              <td>{p.created_at_unix}</td>
-              <td>{p.status}</td>
-              <td>
-                <button onClick={() => update(p.id)}>Update</button>
-                <button onClick={() => remove(p.id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        <Button variant="contained" color="primary" onClick={add}>
+          Add
+        </Button>
+        <Button variant="outlined" onClick={fetchList}>
+          Refresh
+        </Button>
+      </Stack>
+
+      {/* Table */}
+      <TableContainer component={Paper}>
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>Owner</TableCell>
+              <TableCell>Name</TableCell>
+              <TableCell>URL</TableCell>
+              <TableCell>Stars</TableCell>
+              <TableCell>Forks</TableCell>
+              <TableCell>Issues</TableCell>
+              <TableCell>Created</TableCell>
+              <TableCell>Status</TableCell>
+              <TableCell>Actions</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {list.map((p) => (
+              <TableRow key={p.id}>
+                <TableCell>{p.owner}</TableCell>
+                <TableCell>{p.name}</TableCell>
+                <TableCell>
+                  <a href={p.url} target="_blank" rel="noreferrer">
+                    open
+                  </a>
+                </TableCell>
+                <TableCell>{p.stars}</TableCell>
+                <TableCell>{p.forks}</TableCell>
+                <TableCell>{p.issues}</TableCell>
+                <TableCell>{p.created_at_unix}</TableCell>
+                <TableCell>{p.status}</TableCell>
+                <TableCell>
+                  <Stack direction="row" spacing={1}>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={() => update(p.id)}
+                    >
+                      Update
+                    </Button>
+                    <Button
+                      variant="contained"
+                      color="error"
+                      size="small"
+                      onClick={() => remove(p.id)}
+                    >
+                      Delete
+                    </Button>
+                  </Stack>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </Container>
   );
 }
