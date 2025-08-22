@@ -5,7 +5,7 @@ import { Project } from './entities/Project';
 export const AppDataSource = new DataSource({
   type: 'postgres',
   host: process.env.POSTGRES_HOST || 'localhost',
-  port: Number(process.env.POSTGRES_PORT || 5432),
+  port: Number(process.env.POSTGRES_PORT || 5438),
   username: process.env.POSTGRES_USER || 'pguser',
   password: process.env.POSTGRES_PASSWORD || 'pgpass',
   database: process.env.POSTGRES_DB || 'githubcrm',

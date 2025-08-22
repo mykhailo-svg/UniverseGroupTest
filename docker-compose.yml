@@ -15,8 +15,11 @@ services:
     image: mongo:6
     volumes:
       - mongodata:/data/db
+    expose:
+      - 27018    
     ports:
-      - '27017:27017'
+      - '27018:27018'
+    command: mongod --port 27018 --bind_ip_all  
 
   backend:
     build: ./backend
@@ -35,12 +38,14 @@ services:
       - postgres
       - mongo
 
-  frontend:
-    build: ./frontend
-    ports:
-      - '3000:3000'
-    environment:
-      - REACT_APP_API_URL=http://localhost:4000
+  # frontend:
+  #   build: ./frontend
+  #   depends_on:
+  #     - backend
+  #   environment:
+  #     VITE_API_URL: http://localhost:3000
+  #   ports:
+  #     - "5173:5173"
 
 volumes:
   pgdata:

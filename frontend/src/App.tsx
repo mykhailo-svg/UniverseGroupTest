@@ -1,20 +1,30 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import Login from './components/Login';
-import Register from './components/Register';
-import Projects from './components/Projects';
+import React, { useEffect, useState } from 'react'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Projects from './pages/Projects'
 
-export default function App(){ 
+type View = 'login' | 'register' | 'projects';
+
+export default function App() {
+  const [view, setView] = useState<View>('login');
+
+  useEffect(() => {
+    if (localStorage.getItem('token')) {
+      setView('projects');
+    }
+  }, []);
+
   return (
-    <BrowserRouter>
-      <nav style={{ padding: 10 }}>
-        <Link to="/">Projects</Link> | <Link to="/login">Login</Link> | <Link to="/register">Register</Link>
+    <div style={{maxWidth: 960, margin: '0 auto', padding: 24}}>
+      <h1>GitHub Public Projects CRM</h1>
+      <nav style={{display: 'flex', gap: 8, marginBottom: 16}}>
+        <button onClick={() => setView('login')}>Login</button>
+        <button onClick={() => setView('register')}>Register</button>
+        <button onClick={() => setView('projects')}>Projects</button>
       </nav>
-      <Routes>
-        <Route path="/" element={<Projects/>} />
-        <Route path="/login" element={<Login/>} />
-        <Route path="/register" element={<Register/>} />
-      </Routes>
-    </BrowserRouter>
-  );
+      {view === 'login' && <Login onSuccess={() => setView('projects')} />}
+      {view === 'register' && <Register onSuccess={() => setView('login')} />}
+      {view === 'projects' && <Projects />}
+    </div>
+  )
 }
