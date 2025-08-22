@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import Login from "./components/Login";
-import Register from "./components/Register";
-import Projects from "./components/Projects";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Projects from "./pages/Projects";
 
 export default function App() {
   return (

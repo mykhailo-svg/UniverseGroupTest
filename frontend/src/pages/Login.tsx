@@ -1,25 +1,18 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { $api } from "../config/api";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const login = async () => {
-    const res = await fetch(
-      (process.env.REACT_APP_API_URL || "http://localhost:4000") +
-        "/auth/login",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      }
-    );
-    const d = await res.json();
-    if (d.token) {
-      localStorage.setItem("token", d.token);
+    const loginResponse = await $api.post("/auth/login", { email, password });
+
+    if (loginResponse.data.token) {
+      localStorage.setItem("token", loginResponse.data.token);
       alert("logged");
       window.location.href = "/";
-    } else alert("error: " + JSON.stringify(d));
+    } else alert("error: " + "Failed to log in");
   };
 
   return (

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { $api } from "../config/api";
 
 type Project = {
   id: string;
@@ -12,24 +13,23 @@ type Project = {
   status: string;
 };
 
-const API = process.env.REACT_APP_API_URL || "http://localhost:4000";
-
 export default function Projects() {
   const [list, setList] = useState<Project[]>([]);
   const [input, setInput] = useState("");
 
-  const token = () => localStorage.getItem("token") || "";
-
   async function fetchList() {
-    const res = await fetch(API + "/projects", {
-      headers: { Authorization: "Bearer " + token() },
-    });
-    if (res.status === 401) {
-      setList([]);
-      return;
+    try {
+      const res = await $api.get<Project[]>("/projects");
+      setList(res.data);
+    } catch (err: any) {
+      if (err.response?.status === 401) {
+        setList([]);
+      } else {
+        alert(
+          "Failed to load projects: " + (err.response?.data || err.message)
+        );
+      }
     }
-    const d = await res.json();
-    setList(d);
   }
 
   useEffect(() => {
@@ -37,36 +37,31 @@ export default function Projects() {
   }, []);
 
   async function add() {
-    const res = await fetch(API + "/projects", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token(),
-      },
-      body: JSON.stringify({ fullName: input }),
-    });
-    if (res.ok) {
+    try {
+      await $api.post("/projects", { fullName: input });
       setInput("");
       fetchList();
-    } else {
-      const err = await res.json();
-      alert(JSON.stringify(err));
+    } catch (err: any) {
+      alert(JSON.stringify(err.response?.data || err.message));
     }
   }
 
   async function remove(id: string) {
-    await fetch(API + "/projects/" + id, {
-      method: "DELETE",
-      headers: { Authorization: "Bearer " + token() },
-    });
-    fetchList();
+    try {
+      await $api.delete("/projects/" + id);
+      fetchList();
+    } catch (err: any) {
+      alert(JSON.stringify(err.response?.data || err.message));
+    }
   }
+
   async function update(id: string) {
-    await fetch(API + "/projects/" + id + "/update", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + token() },
-    });
-    fetchList();
+    try {
+      await $api.post("/projects/" + id + "/update");
+      fetchList();
+    } catch (err: any) {
+      alert(JSON.stringify(err.response?.data || err.message));
+    }
   }
 
   return (

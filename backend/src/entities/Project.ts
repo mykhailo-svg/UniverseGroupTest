@@ -1,8 +1,8 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
 
 @Entity()
 export class Project {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryGeneratedColumn("uuid")
   id!: string;
 
   @Column()
@@ -14,19 +14,19 @@ export class Project {
   @Column()
   url!: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ type: "int", default: 0 })
   stars!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ type: "int", default: 0 })
   forks!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ type: "int", default: 0 })
   issues!: number;
 
-  @Column({ type: 'bigint' })
+  @Column({ type: "bigint" })
   created_at_unix!: number; // UTC unix timestamp
 
-  @Column({ default: 'pending' })
+  @Column({ default: "pending" })
   status!: string; // 'pending' | 'ready' | 'error'
 
   @Column({ nullable: true })

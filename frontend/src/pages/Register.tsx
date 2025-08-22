@@ -1,24 +1,21 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { $api } from "../config/api";
+
 export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  
-  const reg = async () => {
-    const res = await fetch(
-      (process.env.REACT_APP_API_URL || "http://localhost:4000") +
-        "/auth/register",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      }
-    );
-    const d = await res.json();
-    if (d.token) {
-      localStorage.setItem("token", d.token);
-      alert("registered");
+
+  const register = async () => {
+    const registerResponse = await $api.post("/auth/register", {
+      email,
+      password,
+    });
+
+    if (registerResponse) {
+      localStorage.setItem("token", registerResponse.data.token);
+      alert("Registered");
       window.location.href = "/";
-    } else alert("error: " + JSON.stringify(d));
+    } else alert("Failed to register");
   };
 
   return (
@@ -37,7 +34,7 @@ export default function Register() {
         onChange={(e) => setPassword(e.target.value)}
       />{" "}
       <br />
-      <button onClick={reg}>Register</button>
+      <button onClick={register}>Register</button>
     </div>
   );
 }
