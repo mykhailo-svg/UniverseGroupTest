@@ -31,10 +31,6 @@ export class Project {
   @Column({ type: "int", default: 0 })
   issues!: number;
 
-  // JSONB field to store raw GitHub response
-  @Column({ type: "jsonb", nullable: true })
-  raw_data: any;
-
   @ManyToOne(() => User, (user) => user.projects, { onDelete: "CASCADE" })
   added_by!: User;
 }

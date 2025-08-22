@@ -8,13 +8,18 @@ This archive contains a minimal fullstack project (backend in TypeScript/Express
 2. From the project root:
 
 ```bash
+make up
+```
+
+or
+
+```bash
 docker-compose up --build
 ```
 
-3. Frontend: http://localhost:3000
+3. Frontend: http://localhost:4173
 4. Backend API: http://localhost:4000
 
 Notes:
 
 - Add a GitHub personal access token to `backend/.env` as `GITHUB_TOKEN` to increase API limits.
-- This is a minimal example for the coding test; for production add validation, logging, HTTPS and proper secrets management.

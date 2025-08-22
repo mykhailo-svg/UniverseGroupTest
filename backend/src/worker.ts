@@ -14,33 +14,40 @@ async function main() {
   // Poll for pending projects periodically
   setInterval(async () => {
     try {
-      const pend = await repo.find({ where: { status: "pending" } });
-      for (const p of pend) {
+      const pendingRepos = await repo.find({ where: { status: "pending" } });
+      for (const pendingRepo of pendingRepos) {
         try {
-          const ghUrl = `https://api.github.com/repos/${p.owner}/${p.name}`;
+          const ghUrl = `https://api.github.com/repos/${pendingRepo.owner}/${pendingRepo.name}`;
+
           const headers: any = { Accept: "application/vnd.github+json" };
+
           if (config.github.token)
             headers.Authorization = `token ${config.github.token}`;
-          const r = await axios.get(ghUrl, { headers, timeout: 10000 });
-          const d = r.data;
-          p.stars = d.stargazers_count || 0;
-          p.forks = d.forks_count || 0;
-          p.issues = d.open_issues_count || 0;
-          p.created_at_unix = Math.floor(
-            new Date(d.created_at).getTime() / 1000
-          );
-          p.status = "ready";
 
-          await repo.save(p);
-          console.log("Updated", `${p.owner}/${p.name}`);
+          const githubRepoResponse = await axios.get(ghUrl, {
+            headers,
+            timeout: 10000,
+          });
+          const githubRepo = githubRepoResponse.data;
+
+          pendingRepo.stars = githubRepo.stargazers_count || 0;
+          pendingRepo.forks = githubRepo.forks_count || 0;
+          pendingRepo.issues = githubRepo.open_issues_count || 0;
+          pendingRepo.created_at_unix = Math.floor(
+            new Date(githubRepo.created_at).getTime() / 1000
+          );
+          pendingRepo.status = "ready";
+
+          await repo.save(pendingRepo);
+          console.log("Updated", `${pendingRepo.owner}/${pendingRepo.name}`);
         } catch (err: any) {
           console.error(
             "Worker fetch error for",
-            `${p.owner}/${p.name}`,
+            `${pendingRepo.owner}/${pendingRepo.name}`,
             err?.message || err
           );
-          p.status = "error";
-          await repo.save(p);
+          pendingRepo.status = "error";
+          await repo.save(pendingRepo);
         }
       }
     } catch (e) {

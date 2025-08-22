@@ -23,9 +23,11 @@ router.post("/", authMiddleware, async (req: any, res) => {
       .status(400)
       .json({ error: "invalid format, expected owner/repo" });
   }
+
   const [owner, name] = fullName.split("/");
+
   try {
-    const p = projectRepo().create({
+    const project = projectRepo().create({
       owner,
       name,
       url: `https://github.com/${owner}/${name}`,
@@ -36,8 +38,10 @@ router.post("/", authMiddleware, async (req: any, res) => {
       forks: 0,
       issues: 0,
     });
-    await projectRepo().save(p);
-    return res.status(201).json({ id: p.id, status: p.status });
+
+    await projectRepo().save(project);
+
+    return res.status(201).json({ id: project.id, status: project.status });
   } catch (err) {
     console.error("Add project error", err);
     return res.status(500).json({ error: "internal error" });
@@ -56,7 +60,7 @@ router.get("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
     }
 
     const list = await projectRepo().find({
-      where: { added_by: user as any as User },
+      where: { added_by: user },
       order: { created_at_unix: "DESC" },
     });
 
