@@ -5,6 +5,7 @@ import axios from "axios";
 import { authMiddleware } from "../middlewares";
 import { User } from "../entities/User.entity.";
 import { AuthenticatedRequest } from "../globalTypes";
+import { config } from "../config";
 
 const router = Router();
 const projectRepo = () => AppDataSource.getRepository(Project);
@@ -80,8 +81,8 @@ router.post(
 
       const ghUrl = `https://api.github.com/repos/${proj.owner}/${proj.name}`;
       const headers: any = { Accept: "application/vnd.github+json" };
-      if (process.env.GITHUB_TOKEN)
-        headers.Authorization = `token ${process.env.GITHUB_TOKEN}`;
+      if (config.github.token)
+        headers.Authorization = `token ${config.github.token}`;
 
       const githubRepoResponse = await axios.get(ghUrl, { headers });
       const githubRepo = githubRepoResponse.data;

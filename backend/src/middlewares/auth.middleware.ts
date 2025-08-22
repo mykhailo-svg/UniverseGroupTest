@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import type { AuthenticatedRequest, AuthTokenPayload } from "../globalTypes";
 import type { NextFunction, Response } from "express";
+import { config } from "../config";
 
 export function authMiddleware(
   req: AuthenticatedRequest,
@@ -13,10 +14,7 @@ export function authMiddleware(
   if (!token) return res.status(401).json({ error: "no token" });
 
   try {
-    const payload = jwt.verify(
-      token,
-      process.env.JWT_SECRET || "verysecret"
-    ) as AuthTokenPayload;
+    const payload = jwt.verify(token, config.jwt.secret) as AuthTokenPayload;
 
     req.userId = payload.id;
 

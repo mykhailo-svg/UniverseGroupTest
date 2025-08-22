@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { AppDataSource } from "./db";
 import axios from "axios";
 import { Project } from "./entities/Project.entity";
+import { config } from "./config";
 
 async function main() {
   await AppDataSource.initialize();
@@ -18,8 +19,8 @@ async function main() {
         try {
           const ghUrl = `https://api.github.com/repos/${p.owner}/${p.name}`;
           const headers: any = { Accept: "application/vnd.github+json" };
-          if (process.env.GITHUB_TOKEN)
-            headers.Authorization = `token ${process.env.GITHUB_TOKEN}`;
+          if (config.github.token)
+            headers.Authorization = `token ${config.github.token}`;
           const r = await axios.get(ghUrl, { headers, timeout: 10000 });
           const d = r.data;
           p.stars = d.stargazers_count || 0;
@@ -45,7 +46,7 @@ async function main() {
     } catch (e) {
       console.error("Worker polling error", e);
     }
-  }, Number(process.env.WORKER_POLL_MS || 5000));
+  }, config.worker.pollMs);
 }
 
 main().catch((err) => {

@@ -1,14 +1,19 @@
 import { DataSource } from "typeorm";
 import { User } from "./entities/User.entity.";
 import { Project } from "./entities/Project.entity";
+import { config } from "./config";
+
+const {
+  postgresDb: { host, port, password, dbName, user },
+} = config;
 
 export const AppDataSource = new DataSource({
   type: "postgres",
-  host: process.env.POSTGRES_HOST || "localhost",
-  port: Number(process.env.POSTGRES_PORT || 5438),
-  username: process.env.POSTGRES_USER || "pguser",
-  password: process.env.POSTGRES_PASSWORD || "pgpass",
-  database: process.env.POSTGRES_DB || "githubcrm",
+  host,
+  port,
+  username: user,
+  password,
+  database: dbName,
   synchronize: true,
   entities: [User, Project],
 });

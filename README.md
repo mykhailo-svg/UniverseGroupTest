@@ -4,7 +4,7 @@ This archive contains a minimal fullstack project (backend in TypeScript/Express
 
 ## Quick start
 
-1. Copy `.env.example` to `backend/.env` and edit if needed.
+1. Copy `backend/.env.example` to `backend/.env` and edit if needed.
 2. From the project root:
 
 ```bash

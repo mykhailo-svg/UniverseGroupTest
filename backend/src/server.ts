@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { AppDataSource } from "./db";
 import cors from "cors";
 import { injectRoutes } from "./routes";
+import { config } from "./config";
 
 dotenv.config();
 
@@ -13,7 +14,7 @@ app.use(express.json());
 
 injectRoutes(app);
 
-const PORT = process.env.PORT || 4000;
+const PORT = config.port;
 
 AppDataSource.initialize()
   .then(async () => {

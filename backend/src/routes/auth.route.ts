@@ -4,6 +4,7 @@ import { User } from "../entities/User.entity.";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { AuthTokenPayload } from "../globalTypes";
+import { config } from "../config";
 
 const router = Router();
 const userRepo = () => AppDataSource.getRepository(User);
@@ -28,7 +29,7 @@ router.post("/register", async (req, res) => {
     id: user.id,
   };
 
-  const token = jwt.sign(tokenPayload, process.env.JWT_SECRET || "verysecret");
+  const token = jwt.sign(tokenPayload, config.jwt.secret);
 
   res.json({ token });
 });
@@ -52,7 +53,7 @@ router.post("/login", async (req, res) => {
     id: user.id,
   };
 
-  const token = jwt.sign(tokenPayload, process.env.JWT_SECRET || "verysecret");
+  const token = jwt.sign(tokenPayload, config.jwt.secret);
 
   res.json({ token });
 });
