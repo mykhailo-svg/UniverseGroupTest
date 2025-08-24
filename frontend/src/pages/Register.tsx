@@ -8,10 +8,16 @@ import {
   Box,
   Paper,
 } from "@mui/material";
+import { useAuth } from "../providers/AuthProvider/useAuth";
+import { useNavigate } from "react-router-dom";
 
 export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const { setAuthData } = useAuth();
+
+  const navigate = useNavigate();
 
   const register = async () => {
     try {
@@ -22,8 +28,11 @@ export default function Register() {
 
       if (registerResponse) {
         localStorage.setItem("token", registerResponse.data.token);
+
+        setAuthData((prevAuthData) => ({ ...prevAuthData, authorized: true }));
+
         alert("Registered successfully");
-        window.location.href = "/";
+        navigate("/");
       }
     } catch (error) {
       alert("Failed to register");

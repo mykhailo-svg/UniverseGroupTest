@@ -8,8 +8,13 @@ import {
   TextField,
   Button,
 } from "@mui/material";
+import { useAuth } from "../providers/AuthProvider/useAuth";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const { setAuthData } = useAuth();
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -18,8 +23,11 @@ export default function Login() {
 
     if (loginResponse.data.token) {
       localStorage.setItem("token", loginResponse.data.token);
+      setAuthData((prevAuthData) => ({ ...prevAuthData, authorized: true }));
+
       alert("logged");
-      window.location.href = "/";
+
+      navigate("/");
     } else alert("error: " + "Failed to log in");
   };
 

@@ -84,7 +84,10 @@ router.post(
       if (!proj) return res.status(404).json({ error: "not found" });
 
       const ghUrl = `https://api.github.com/repos/${proj.owner}/${proj.name}`;
-      const headers: any = { Accept: "application/vnd.github+json" };
+      const headers: Record<string, string> = {
+        Accept: "application/vnd.github+json",
+      };
+
       if (config.github.token)
         headers.Authorization = `token ${config.github.token}`;
 
@@ -106,11 +109,13 @@ router.post(
       console.error("Force update error", e?.message || e);
       try {
         const proj = await projectRepo().findOneBy({ id });
+
         if (proj) {
           proj.status = "error";
           await projectRepo().save(proj);
         }
       } catch (_) {}
+
       return res
         .status(500)
         .json({ error: "fetch error", details: e?.message || String(e) });
@@ -126,11 +131,13 @@ router.delete(
   authMiddleware,
   async (req: AuthenticatedRequest, res) => {
     const id = req.params.id;
+
     try {
       const proj = await projectRepo().findOneBy({ id });
       if (!proj) return res.status(404).json({ error: "not found" });
 
       await projectRepo().delete({ id });
+
       return res.json({ ok: true });
     } catch (err: any) {
       console.error("Delete project error", err);
